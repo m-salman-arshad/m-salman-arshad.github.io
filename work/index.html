@@ -166,6 +166,22 @@ body.locked .gate{display:flex}
 .frame.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .proj-wide{grid-column:1/-1}
 .gal{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+.gal .car{flex:1 1 100%;border:1px solid var(--line);border-radius:16px;padding:12px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.car-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.car-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;border-radius:999px}
+.car-n{font-size:13px;color:var(--muted)}
+.car-open{margin-left:auto;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
+.car-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.car-strip figure{margin:0;flex:none;position:relative;scroll-snap-align:start}
+.car-strip img{height:300px;width:auto;display:block;border-radius:8px}
+.car-strip figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(13,15,21,.7);padding:2px 7px;border-radius:999px}
+@media (max-width:560px){.car-strip img{height:220px}}
+.gal .kind{text-transform:none}
+.gal .car a.car-open{all:unset;margin-left:auto;font-size:13px;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--accent);height:auto;width:auto;flex:none;background:none}
+.gal .car-strip img{height:300px!important;width:auto!important;max-width:none!important;object-fit:contain!important;aspect-ratio:auto!important}
+.gal .car-strip figure{height:300px;width:auto}
+@media (max-width:560px){.gal .car-strip img,.gal .car-strip figure{height:220px!important}}
+
 .gal a{height:200px;flex:none}
 .gal a{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:var(--bg)}
 .gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
@@ -331,7 +347,7 @@ body.locked .mo-snd{display:none}
 
 <script>
 /* ---------- Content. Add or edit work here. ---------- */
-var ENC = {"salt":"8kjrRyRO+AnxG5jMlnJmDQ==","iv":"CaWZErxiFPyFXtE8","iter":250000,"parts":2};
+var ENC = {"salt":"EftLGGIUGBJD7hG2jMAzzg==","iv":"604BXZZykuhHjbcA","iter":250000,"parts":5};
 var SECTIONS = [], CRAFTS = [], CRAFT_COVER = '';
 var craft = "Graphic design";
 
@@ -347,7 +363,7 @@ function projHTML(p, sub){
     + '<p>'+p.desc+'</p>'
     + '<div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'
     + (p.link?'<a class="proof" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+p.linkLabel+' ↗</a>':'')+'</div>'
-    + '<div class="gal">'+p.media.map(function(m,i){if(!m.link) return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' role="img" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+'"><img src="'+m.img+'" alt="" loading="lazy"><span class="kind">'+m.kind+'</span></a>'; return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' href="'+esc(m.link)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+', opens on '+(m.kind==='Article'?'LinkedIn':'Instagram')+'"><img src="'+m.img+'" alt="" loading="lazy" width="320" height="416"><span class="kind">'+m.kind+'</span></a>';}).join("")+'</div>'
+    + '<div class="gal">'+p.media.map(function(m,i){if(m.kind==='Carousel'&&m.slides){var all=[m.img].concat(m.slides); return '<div class="car"><div class="car-head"><span class="car-tag">Carousel</span><span class="car-n">'+all.length+' slides</span>'+(m.link?'<a class="car-open" href="'+esc(m.link)+'" target="_blank" rel="noopener">View post ↗</a>':'')+'</div><div class="car-strip" tabindex="0" aria-label="'+esc(p.title)+', carousel of '+all.length+' slides">'+all.map(function(s,k){return '<figure><img src="'+s+'" alt="Slide '+(k+1)+'" loading="lazy"><figcaption>'+(k+1)+'/'+all.length+'</figcaption></figure>';}).join('')+'</div></div>';} if(!m.link) return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' role="img" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+'"><img src="'+m.img+'" alt="" loading="lazy"><span class="kind">'+m.kind+'</span></a>'; return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' href="'+esc(m.link)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+', opens on '+(m.kind==='Article'?'LinkedIn':'Instagram')+'"><img src="'+m.img+'" alt="" loading="lazy" width="320" height="416"><span class="kind">'+m.kind+'</span></a>';}).join("")+'</div>'
     + '</article>';
   return '<article class="proj">'
     + (p.cover?'<div class="frame has-img"><img src="'+p.cover+'" alt="" loading="lazy"></div>':(p.need?'<div class="frame"><small>To add: '+p.need+'</small></div>':''))
