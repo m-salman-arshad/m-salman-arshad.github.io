@@ -166,21 +166,36 @@ body.locked .gate{display:flex}
 .frame.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .proj-wide{grid-column:1/-1}
 .gal{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
-.gal .car{flex:1 1 100%;border:1px solid var(--line);border-radius:16px;padding:12px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
-.car-head{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
-.car-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;border-radius:999px}
-.car-n{font-size:13px;color:var(--muted)}
-.car-open{margin-left:auto;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
-.car-strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.car-strip figure{margin:0;flex:none;position:relative;scroll-snap-align:start}
-.car-strip img{height:300px;width:auto;display:block;border-radius:8px}
-.car-strip figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(13,15,21,.7);padding:2px 7px;border-radius:999px}
-@media (max-width:560px){.car-strip img{height:220px}}
-.gal .kind{text-transform:none}
-.gal .car a.car-open{all:unset;margin-left:auto;font-size:13px;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--accent);height:auto;width:auto;flex:none;background:none}
-.gal .car-strip img{height:300px!important;width:auto!important;max-width:none!important;object-fit:contain!important;aspect-ratio:auto!important}
-.gal .car-strip figure{height:300px;width:auto}
-@media (max-width:560px){.gal .car-strip img,.gal .car-strip figure{height:220px!important}}
+.gal .car{--h:200px;--w:160px;position:relative;flex:0 0 auto;max-width:calc(var(--w) + 22px);transition:max-width .75s cubic-bezier(.22,.8,.2,1),padding .5s,background .5s,border-color .5s;border:1px solid transparent;border-radius:14px}
+.gal .car-strip{display:flex;gap:10px;overflow:hidden;padding:4px 18px 4px 0;scrollbar-width:thin}
+.gal .car figure{margin:0;flex:none;position:relative;z-index:calc(100 - var(--k));transition:transform .7s cubic-bezier(.22,.8,.2,1),opacity .5s;transition-delay:calc(var(--k) * 55ms)}
+.gal .car-strip img{height:var(--h)!important;width:auto!important;max-width:none!important;aspect-ratio:auto!important;object-fit:contain!important;display:block;border-radius:8px;box-shadow:0 10px 24px -14px rgba(0,0,0,.9);transition:height .6s cubic-bezier(.22,.8,.2,1)}
+.gal .car figcaption{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(13,15,21,.72);padding:2px 7px;border-radius:999px;opacity:0;transition:opacity .4s .3s}
+/* collapsed: a fanned stack */
+.gal .car:not(.open) figure:not(:first-child){transform:translateX(calc(var(--k) * -1 * (var(--w) + 10px) + var(--k) * 7px)) translateY(calc(var(--k) * 3px)) rotate(calc(var(--k) * 2.2deg));transition-delay:0ms}
+.gal .car:not(.open) figure:nth-child(n+4){opacity:0}
+.gal .car:not(.open):hover figure:nth-child(2){transform:translateX(calc(-1 * (var(--w) + 10px) + 14px)) rotate(4deg)}
+.gal .car:not(.open):hover figure:nth-child(3){transform:translateX(calc(-2 * (var(--w) + 10px) + 26px)) rotate(7deg)}
+.gal .car-toggle{position:absolute;inset:0 22px 0 0;z-index:200;border:0;padding:0;background:linear-gradient(180deg,transparent 55%,rgba(8,9,13,.78));border-radius:8px;cursor:pointer;color:#fff;text-align:left;font:inherit}
+.gal .car-badge{position:absolute;left:8px;bottom:26px;font-size:11.5px;font-weight:700;letter-spacing:.04em;background:var(--accent);padding:3px 9px;border-radius:999px}
+.gal .car-hint{position:absolute;left:9px;bottom:8px;font-size:11px;opacity:.85}
+.gal .car-ico{position:absolute;right:8px;top:8px;width:18px;height:18px;border:2px solid #fff;border-radius:4px;box-shadow:4px -4px 0 -2px rgba(255,255,255,.75);background:rgba(13,15,21,.4)}
+.gal .car-bar{display:none;align-items:center;gap:10px;margin:2px 2px 10px}
+.gal .car-tag{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 10px;border-radius:999px}
+.gal .car-n{font-size:13px;color:var(--muted)}
+.gal .car a.car-open{all:unset;margin-left:auto;font-size:13px;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--accent)}
+.gal .car-close{border:1px solid var(--line);background:transparent;color:var(--ink);width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;cursor:pointer;transition:background .2s}
+.gal .car-close:hover{background:var(--accent);color:#fff}
+/* open: slides glide out to the right */
+.gal .car.open{--h:300px;flex:1 1 100%;max-width:100%;padding:12px;background:color-mix(in srgb,var(--accent) 5%,transparent);border-color:var(--line)}
+.gal .car.open .car-strip{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:0}
+.gal .car.open figure{transform:none;opacity:1;scroll-snap-align:start}
+.gal .car.open figcaption{opacity:1}
+.gal .car.open .car-toggle{display:none}
+.gal .car.open .car-bar{display:flex;animation:carIn .5s both}
+@keyframes carIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (max-width:560px){.gal .car{--h:150px;--w:120px}.gal .car.open{--h:220px}}
+@media (prefers-reduced-motion:reduce){.gal .car,.gal .car figure,.gal .car-strip img{transition:none}}
 
 .gal a{height:200px;flex:none}
 .gal a{position:relative;display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:var(--bg)}
@@ -347,7 +362,7 @@ body.locked .mo-snd{display:none}
 
 <script>
 /* ---------- Content. Add or edit work here. ---------- */
-var ENC = {"salt":"EftLGGIUGBJD7hG2jMAzzg==","iv":"604BXZZykuhHjbcA","iter":250000,"parts":5};
+var ENC = {"salt":"2R2ptPBZCF/T1MuuffEM6w==","iv":"bVp48m3B026mLyCs","iter":250000,"parts":5};
 var SECTIONS = [], CRAFTS = [], CRAFT_COVER = '';
 var craft = "Graphic design";
 
@@ -363,7 +378,7 @@ function projHTML(p, sub){
     + '<p>'+p.desc+'</p>'
     + '<div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+t+'</span>';}).join("")+'</div>'
     + (p.link?'<a class="proof" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+p.linkLabel+' ↗</a>':'')+'</div>'
-    + '<div class="gal">'+p.media.map(function(m,i){if(m.kind==='Carousel'&&m.slides){var all=[m.img].concat(m.slides); return '<div class="car"><div class="car-head"><span class="car-tag">Carousel</span><span class="car-n">'+all.length+' slides</span>'+(m.link?'<a class="car-open" href="'+esc(m.link)+'" target="_blank" rel="noopener">View post ↗</a>':'')+'</div><div class="car-strip" tabindex="0" aria-label="'+esc(p.title)+', carousel of '+all.length+' slides">'+all.map(function(s,k){return '<figure><img src="'+s+'" alt="Slide '+(k+1)+'" loading="lazy"><figcaption>'+(k+1)+'/'+all.length+'</figcaption></figure>';}).join('')+'</div></div>';} if(!m.link) return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' role="img" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+'"><img src="'+m.img+'" alt="" loading="lazy"><span class="kind">'+m.kind+'</span></a>'; return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' href="'+esc(m.link)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+', opens on '+(m.kind==='Article'?'LinkedIn':'Instagram')+'"><img src="'+m.img+'" alt="" loading="lazy" width="320" height="416"><span class="kind">'+m.kind+'</span></a>';}).join("")+'</div>'
+    + '<div class="gal">'+p.media.map(function(m,i){if(m.kind==='Carousel'&&m.slides){var all=[m.img].concat(m.slides), n=all.length; return '<div class="car" style="--n:'+n+'"><div class="car-strip">'+all.map(function(s,k){return '<figure style="--k:'+k+'"><img src="'+s+'" alt="Slide '+(k+1)+' of '+n+'" loading="lazy"><figcaption>'+(k+1)+'/'+n+'</figcaption></figure>';}).join('')+'</div><button type="button" class="car-toggle" aria-expanded="false" aria-label="Open carousel, '+n+' slides"><span class="car-ico" aria-hidden="true"></span><span class="car-badge">Carousel · '+n+'</span><span class="car-hint">Click to open</span></button><div class="car-bar"><span class="car-tag">Carousel</span><span class="car-n">'+n+' slides</span>'+(m.link?'<a class="car-open" href="'+esc(m.link)+'" target="_blank" rel="noopener">View post ↗</a>':'')+'<button type="button" class="car-close" aria-label="Close carousel">×</button></div></div>';} if(!m.link) return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' role="img" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+'"><img src="'+m.img+'" alt="" loading="lazy"><span class="kind">'+m.kind+'</span></a>'; return '<a'+(m.shape?' class="s'+m.shape+'"':'')+' href="'+esc(m.link)+'" target="_blank" rel="noopener" aria-label="'+esc(p.title)+', '+m.kind+' '+(i+1)+', opens on '+(m.kind==='Article'?'LinkedIn':'Instagram')+'"><img src="'+m.img+'" alt="" loading="lazy" width="320" height="416"><span class="kind">'+m.kind+'</span></a>';}).join("")+'</div>'
     + '</article>';
   return '<article class="proj">'
     + (p.cover?'<div class="frame has-img"><img src="'+p.cover+'" alt="" loading="lazy"></div>':(p.need?'<div class="frame"><small>To add: '+p.need+'</small></div>':''))
@@ -556,5 +571,6 @@ function enhance(){
 new MutationObserver(enhance).observe(view,{childList:true});
 })();
 </script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.car-toggle,.car-close'); if(!b) return; var c=b.closest('.car'); var open=b.classList.contains('car-toggle'); c.classList.toggle('open',open); var t=c.querySelector('.car-toggle'); t.setAttribute('aria-expanded',open); if(open){ setTimeout(function(){ c.scrollIntoView({behavior:'smooth',block:'nearest'}); },250); c.querySelector('.car-close').focus({preventScroll:true}); } else { c.querySelector('.car-strip').scrollLeft=0; t.focus({preventScroll:true}); } });</script>
 </body>
 </html>
