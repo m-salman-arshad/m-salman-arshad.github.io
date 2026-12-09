@@ -362,7 +362,7 @@ body.locked .mo-snd{display:none}
 
 <script>
 /* ---------- Content. Add or edit work here. ---------- */
-var ENC = {"salt":"2R2ptPBZCF/T1MuuffEM6w==","iv":"bVp48m3B026mLyCs","iter":250000,"parts":5};
+var ENC = {"salt":"uvVPxVWe/8UCL0JqLmQScA==","iv":"P39UXQB//9hBMDOx","iter":250000,"parts":5,"v":"P39UXQB__9"};
 var SECTIONS = [], CRAFTS = [], CRAFT_COVER = '';
 var craft = "Graphic design";
 
@@ -456,7 +456,7 @@ var KEY_STORE="msa-work-unlocked";
 function norm(c){ return (c||"").replace(/\s+/g,"").toUpperCase(); }
 function b64(x){ var b=atob(x),u=new Uint8Array(b.length); for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i); return u; }
 var _encP=null;
-function getEncData(){ if(ENC.data) return Promise.resolve(ENC.data); if(!_encP){ var a=[]; for(var i=1;i<=ENC.parts;i++) a.push(fetch("data-"+i+".txt").then(function(r){ if(!r.ok) throw new Error("load"); return r.text(); })); _encP=Promise.all(a).then(function(x){ return x.join(""); }).catch(function(e){ _encP=null; throw e; }); } return _encP; }
+function getEncData(){ if(ENC.data) return Promise.resolve(ENC.data); if(!_encP){ var a=[]; for(var i=1;i<=ENC.parts;i++) a.push(fetch("data-"+i+".txt?v="+(ENC.v||"")).then(function(r){ if(!r.ok) throw new Error("load"); return r.text(); })); _encP=Promise.all(a).then(function(x){ return x.join(""); }).catch(function(e){ _encP=null; throw e; }); } return _encP; }
 function unlock(code){
   if(typeof ENC==="undefined") return Promise.resolve(true);
   var enc=new TextEncoder();
